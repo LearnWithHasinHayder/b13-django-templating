@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://matcha.mizu.sh/matcha.css">
+</head>
+<body>
+    <h1>Fruits of Bangladesh</h1>
+    <ul>
+        {% for fruit in fruits %}
+            <li> {{ forloop.revcounter }} - {{ fruit }}</li>
+        {% endfor %}
+    </ul>
+    <p>
+        Select a fruit:
+        <select name="fruit">
+            {% for fruit in fruits %}
+            <option value="{{fruit|lower}}">{{fruit}}</option>
+            {% endfor %}
+        </select>
+    </p>
+    <h2>Countries with Capitals</h2>
+    <ul>
+        {% for country in countries %}
+            <li> {{country.name}}  = {{country.capital}}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

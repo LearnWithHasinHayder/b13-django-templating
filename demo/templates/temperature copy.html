@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://matcha.mizu.sh/matcha.css">
+
+    <style>
+        body{
+            {% if temp > 30 %}
+            background-color: red;
+            color: white;
+            {% elif temp > 25 %}
+            background-color: orange;
+            color: white;
+            {% elif temp > 20 %}
+            background-color: green;
+            {% else %}
+            background-color: blue;
+            color: white;
+            {% endif %}
+        }
+    </style>
+</head>
+<body>
+    <h1>Location = {{ location }}</h1>
+    <h2>Current Temperature  = {{ temp }}</h2>
+    <h3>
+        {% if temp > 30 %}
+        The weather is too hot outside!
+        {% else %}
+        It is comfortable
+        {% endif %}
+    </h3>
+
+    <h3>
+        {% if temp > 30 %}
+        The weather is too hot outside!
+        {% elif temp > 25 %}
+        it is warm!
+        {% elif temp > 20 %}
+        it is comfortable
+        {% else %}
+        It is cold
+        {% endif %}
+    </h3>
+</body>
+</html>
